@@ -50,7 +50,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .scratch{position:relative;display:inline-block;min-width:150px;height:36px;vertical-align:top;border-radius:8px;overflow:hidden}
 .scratch span{display:block;padding:0 12px;color:var(--accent);font-weight:700}
 .scratch canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
-.sheet button,.rewind button{font:600 .95rem var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:9px 16px;cursor:pointer;margin-top:12px}
+.sheet button,.rewind button,.play{font:600 .95rem var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:9px 16px;cursor:pointer;margin-top:12px}
 button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .hint{font-size:.9rem;color:var(--muted);margin-top:8px}
 section .wrap{padding-block:56px}
@@ -64,9 +64,12 @@ section .wrap{padding-block:56px}
 .pill{font-size:.85rem;padding:4px 10px;border-radius:999px;background:var(--accent-soft);white-space:nowrap}
 .pill.late{background:var(--late-soft);color:var(--late)}
 .audio{font-family:var(--hand);font-size:1.6rem;line-height:1.3}
-.audio mark{background:var(--accent-soft);color:var(--ink);border-radius:6px;padding:0 4px}
+.audio span{border-radius:6px;padding:0 3px}
+.audio span.dit{color:var(--accent)}
+.audio span.on{background:var(--accent-soft);color:var(--ink)}
+.play{display:inline-flex;align-items:center;gap:8px}
 .bar{height:6px;border-radius:3px;background:var(--line);margin-top:12px;position:relative}
-.bar::after{content:"";position:absolute;left:0;top:0;bottom:0;width:42%;border-radius:3px;background:var(--accent)}
+.bar i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:3px;background:var(--accent);transition:width .3s linear}
 .rewind svg{width:100%;height:auto;display:block}
 .rewind path{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:35}
 .rewind input{width:100%;margin-top:8px;accent-color:var(--accent)}
@@ -147,7 +150,7 @@ footer .wrap{padding-block:28px 40px;font-size:.9rem;color:var(--muted)}
     <article>
       <h3>Le son suit l’écriture</h3>
       <p>Enregistrez le cours pendant que vous écrivez. À l’écoute, les mots s’allument au bon moment.</p>
-      <div class="demo"><p class="audio">La Révolution commence <mark>en 1789</mark> à Paris</p><div class="bar" aria-hidden="true"></div></div>
+      <div class="demo"><p class="audio" id="phrase"><span>La</span> <span>Révolution</span> <span>commence</span> <span>en</span> <span>1789</span> <span>à</span> <span>Paris</span></p><div class="bar" aria-hidden="true"><i id="avance"></i></div><button type="button" id="ecouter" class="play"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg><span id="ecouter-txt">Écouter</span></button></div>
     </article>
     <article>
       <h3>Revenir en arrière</h3>
@@ -238,6 +241,35 @@ footer .wrap{padding-block:28px 40px;font-size:.9rem;color:var(--muted)}
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(cover);
   var t=document.getElementById('temps'),p=document.getElementById('trait');
   t.addEventListener('input',function(){p.style.strokeDashoffset=100-t.value;});
+  // Le son suit l'écriture : la voix du navigateur lit la phrase, les mots s'allument.
+  var mots=[].slice.call(document.querySelectorAll('#phrase span')),bt=document.getElementById('ecouter'),
+      lib=document.getElementById('ecouter-txt'),av=document.getElementById('avance'),
+      texte='La Révolution commence en 1789 à Paris',poids=[1,4,3,1,6,1,3],enCours=false,minuterie=null,parBornes=false;
+  function montre(i){
+    mots.forEach(function(m,k){m.className=k<i?'dit':(k===i?'on':'');});
+    av.style.width=(i<0?0:Math.round((i+1)/mots.length*100))+'%';
+  }
+  function fin(){clearTimeout(minuterie);enCours=false;parBornes=false;lib.textContent='Écouter';montre(-1);}
+  function auChrono(i){
+    if(!enCours||parBornes)return;
+    if(i>=mots.length)return;
+    montre(i);minuterie=setTimeout(function(){auChrono(i+1);},poids[i]*170);
+  }
+  bt.addEventListener('click',function(){
+    var voix=window.speechSynthesis;
+    if(enCours){if(voix)voix.cancel();fin();return;}
+    enCours=true;lib.textContent='Arrêter';
+    if(!voix||!window.SpeechSynthesisUtterance){auChrono(0);setTimeout(function(){if(enCours)fin();},3600);return;}
+    var u=new SpeechSynthesisUtterance(texte);u.lang='fr-FR';u.rate=0.9;
+    u.onstart=function(){auChrono(0);};
+    u.onboundary=function(e){
+      if(e.name&&e.name!=='word')return;
+      parBornes=true;clearTimeout(minuterie);
+      var n=texte.slice(0,e.charIndex).split(' ').length-1;montre(Math.min(n,mots.length-1));
+    };
+    u.onend=fin;u.onerror=fin;
+    voix.cancel();voix.speak(u);
+  });
 })();
 </script>
 </body>
