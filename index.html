@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Notes Pro, le cahier pour Apple Pencil qui vous aide à réviser : échéances, cases à gratter, son qui suit l’écriture, Time Machine.">
+<style>html{-webkit-text-size-adjust:100%}body{margin:0}img{max-width:100%}*{box-sizing:border-box}</style>
+<title>Notes Pro</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Figtree:wght@400;500;600;700&family=Caveat:wght@500;700&display=swap">
+<style>
+/* Layout : une feuille de cahier. Marge bleue à gauche, lignes fines, et l'encre de l'icône comme seule couleur forte. */
+:root{
+  --bg:#eef0f6; --paper:#fbfbfd; --ink:#1b2338; --muted:#535d78; --line:#d5d9e6;
+  --accent:#2f5bd0; --accent-soft:#dfe7fb; --on-accent:#ffffff; --late:#b3261e; --late-soft:#fbe3e1; --cover:#aeb5c8;
+  --display:'Instrument Serif',Georgia,serif; --body:'Figtree',system-ui,sans-serif; --hand:'Caveat','Bradley Hand',cursive;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#11141d; --paper:#1a1f2e; --ink:#e9ecf6; --muted:#a6aec6; --line:#313850;
+  --accent:#86a5f8; --accent-soft:#25325a; --on-accent:#0f1424; --late:#ff9a92; --late-soft:#4a2422; --cover:#4a5270; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#11141d; --paper:#1a1f2e; --ink:#e9ecf6; --muted:#a6aec6; --line:#313850;
+  --accent:#86a5f8; --accent-soft:#25325a; --on-accent:#0f1424; --late:#ff9a92; --late-soft:#4a2422; --cover:#4a5270; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.6rem,8vw,4.6rem);letter-spacing:-.01em}
+h2{font-size:clamp(2rem,5vw,3rem)}
+h3{font-size:1.7rem}
+p{margin:0}
+.muted{color:var(--muted)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:18px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.1rem}
+.brand svg{width:40px;height:40px;border-radius:10px;background:var(--paper);border:1px solid var(--line)}
+.soon{font-size:.9rem;font-weight:600;padding:8px 14px;border-radius:999px;background:var(--accent-soft);color:var(--ink)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center;padding-block:36px 64px}
+.hero p.lead{font-size:1.2rem;max-width:34ch;margin-top:18px}
+.hero .soon{display:inline-block;margin-top:26px;background:var(--accent);color:var(--on-accent);font-size:1rem;padding:12px 20px}
+/* la feuille */
+.sheet{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px 20px 22px 54px;
+  background-image:repeating-linear-gradient(to bottom,transparent 0 35px,var(--line) 35px 36px);background-position:0 20px;overflow:hidden}
+.sheet::before{content:"";position:absolute;left:38px;top:0;bottom:0;width:2px;background:var(--accent);opacity:.45}
+.hand{font-family:var(--hand);font-size:1.75rem;line-height:36px}
+.scratch{position:relative;display:inline-block;min-width:150px;height:36px;vertical-align:top;border-radius:8px;overflow:hidden}
+.scratch span{display:block;padding:0 12px;color:var(--accent);font-weight:700}
+.scratch canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.sheet button,.rewind button{font:600 .95rem var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:9px 16px;cursor:pointer;margin-top:12px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.hint{font-size:.9rem;color:var(--muted);margin-top:8px}
+section .wrap{padding-block:56px}
+.band{background:var(--paper);border-block:1px solid var(--line)}
+.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 40px;margin-top:36px}
+.feat article{display:flex;flex-direction:column;gap:10px;min-width:0}
+.feat p{max-width:44ch}
+.demo{margin-top:8px;border:1px solid var(--line);border-radius:14px;background:var(--bg);padding:16px}
+.due{display:flex;flex-direction:column;gap:8px;list-style:none;margin:0;padding:0}
+.due li{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:600}
+.pill{font-size:.85rem;padding:4px 10px;border-radius:999px;background:var(--accent-soft);white-space:nowrap}
+.pill.late{background:var(--late-soft);color:var(--late)}
+.audio{font-family:var(--hand);font-size:1.6rem;line-height:1.3}
+.audio mark{background:var(--accent-soft);color:var(--ink);border-radius:6px;padding:0 4px}
+.bar{height:6px;border-radius:3px;background:var(--line);margin-top:12px;position:relative}
+.bar::after{content:"";position:absolute;left:0;top:0;bottom:0;width:42%;border-radius:3px;background:var(--accent)}
+.rewind svg{width:100%;height:auto;display:block}
+.rewind path{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:35}
+.rewind input{width:100%;margin-top:8px;accent-color:var(--accent)}
+.rewind label{font-size:.9rem;color:var(--muted)}
+.tpl{display:grid;grid-template-columns:1fr 2fr;grid-template-rows:auto 1fr;gap:6px;height:130px}
+.tpl div{border:1.500px dashed var(--accent);border-radius:8px;padding:6px 8px;font-size:.85rem;color:var(--muted)}
+.tpl div:first-child{grid-column:1/-1}
+.rest{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 32px;margin-top:30px;list-style:none;padding:0}
+.rest li{border-top:2px solid var(--ink);padding-top:10px}
+.rest b{display:block}
+.themes{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:8px;font-size:.9rem}
+.themes span{display:inline-flex;align-items:center;gap:6px}
+.themes i{width:16px;height:16px;border-radius:50%;display:inline-block;border:1px solid var(--line)}
+.scroll{overflow-x:auto;margin-top:28px}
+table{border-collapse:collapse;width:100%;min-width:520px}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700}
+td:nth-child(n+2),th:nth-child(n+2){text-align:center;width:120px}
+td small{display:block;color:var(--muted)}
+.yes{color:var(--accent);font-weight:700}
+.prices{display:flex;flex-wrap:wrap;gap:16px;margin-top:28px}
+.price{flex:1 1 220px;border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--bg)}
+.price strong{font-family:var(--display);font-weight:400;font-size:2.4rem;display:block;line-height:1.1}
+footer .wrap{padding-block:28px 40px;font-size:.9rem;color:var(--muted)}
+@media (max-width:760px){
+  .hero .wrap{grid-template-columns:minmax(0,1fr);gap:28px;padding-block:20px 44px}
+  .feat{grid-template-columns:minmax(0,1fr)}
+  .rest{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:no-preference){.rewind path{transition:stroke-dashoffset .15s linear}}
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <div class="brand">
+    <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M22 63C32 38 44 40 56 50s22 8 26-12" fill="none" stroke="var(--ink)" stroke-width="7" stroke-linecap="round"/><circle cx="80" cy="37" r="5" fill="var(--accent)"/></svg>
+    Notes Pro
+  </div>
+  <span class="soon">Bientôt sur l’App Store</span>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div>
+    <h1>Écrivez à la main. Révisez pour de vrai.</h1>
+    <p class="lead">Notes Pro est un cahier pour l’Apple Pencil. Il vous rappelle quoi revoir, cache les réponses pour vous tester et rejoue votre cours.</p>
+    <span class="soon">Bientôt sur l’App Store</span>
+  </div>
+  <div class="sheet" aria-label="Exemple de case à gratter">
+    <p class="hand">Révision de géographie</p>
+    <p class="hand">Capitale de l’Australie ?</p>
+    <p class="hand"><span class="scratch"><span>Canberra</span><canvas id="gratte" aria-hidden="true"></canvas></span></p>
+    <p class="hand">&nbsp;</p>
+    <button type="button" id="reveler">Révéler la réponse</button>
+    <p class="hint">Grattez la case grise avec le doigt ou la souris.</p>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Quatre choses que votre cahier ne faisait pas</h2>
+  <div class="feat">
+    <article>
+      <h3>Des échéances pour revoir</h3>
+      <p>Donnez une date à un document. Notes Pro vous prévient quand il faut le relire.</p>
+      <div class="demo"><ul class="due">
+        <li>Histoire, chapitre 4 <span class="pill">demain</span></li>
+        <li>Maths, les fractions <span class="pill">dans 3 jours</span></li>
+        <li>Anglais, verbes irréguliers <span class="pill late">en retard</span></li>
+      </ul></div>
+    </article>
+    <article>
+      <h3>Des cases à gratter</h3>
+      <p>Cachez une réponse sous une case. Grattez pour vérifier si vous la connaissez.</p>
+      <div class="demo"><p class="muted">Essayez sur la feuille en haut de la page.</p></div>
+    </article>
+    <article>
+      <h3>Le son suit l’écriture</h3>
+      <p>Enregistrez le cours pendant que vous écrivez. À l’écoute, les mots s’allument au bon moment.</p>
+      <div class="demo"><p class="audio">La Révolution commence <mark>en 1789</mark> à Paris</p><div class="bar" aria-hidden="true"></div></div>
+    </article>
+    <article>
+      <h3>Revenir en arrière</h3>
+      <p>La Time Machine rejoue votre document, trait après trait. Vous pouvez retrouver une ancienne version.</p>
+      <div class="demo rewind">
+        <svg viewBox="0 0 300 70" role="img" aria-label="Un trait qui se dessine"><path id="trait" pathLength="100" d="M8 40c14-34 26-34 34-6s20 24 30-4 22-26 30 2 18 26 30 0 24-26 32 2 20 24 30-2 22-22 30 4 18 20 28-6 16-14 20-8"/></svg>
+        <label for="temps">Faites glisser pour remonter le temps</label>
+        <input id="temps" type="range" min="0" max="100" value="65">
+      </div>
+    </article>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Des modèles qui se remplissent tout seuls</h2>
+  <div class="feat">
+    <article>
+      <p>Choisissez un modèle, par exemple une page Cornell. Les zones de texte sont déjà posées au bon endroit. Vous n’avez plus qu’à écrire.</p>
+      <p>Le texte tapé au clavier se cale aussi sur les lignes du papier.</p>
+    </article>
+    <article>
+      <div class="demo"><div class="tpl" aria-hidden="true"><div>Titre du cours</div><div>Mots-clés</div><div>Notes</div></div></div>
+    </article>
+  </div>
+  <ul class="rest">
+    <li><b>Stylos et papiers</b><span class="muted">Plusieurs stylos, une gomme, des papiers lignés, à carreaux ou blancs.</span></li>
+    <li><b>Formes propres</b><span class="muted">Tracez un rond ou une ligne, la forme se redresse.</span></li>
+    <li><b>PDF</b><span class="muted">Ouvrez un PDF, écrivez dessus, puis exportez-le.</span></li>
+    <li><b>Historique</b><span class="muted">Les versions des 5 derniers jours sont gardées.</span></li>
+    <li><b>Sauvegarde</b><span class="muted">Sauvegarde complète et restauration de vos carnets.</span></li>
+    <li><b>Cinq ambiances</b>
+      <span class="themes">
+        <span><i style="background:#4d8ff5"></i>Classique</span>
+        <span><i style="background:#ed739e"></i>Rose poudré</span>
+        <span><i style="background:#9975e6"></i>Lavande</span>
+        <span><i style="background:#f58c66"></i>Pêche</span>
+        <span><i style="background:#40ad94"></i>Menthe</span>
+      </span></li>
+  </ul>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Gratuit pour commencer</h2>
+  <p class="muted" style="margin-top:10px;max-width:56ch">L’essentiel est gratuit. L’Édition Spéciale ajoute le reste.</p>
+  <div class="scroll"><table>
+    <thead><tr><th scope="col">Fonction</th><th scope="col">Gratuit</th><th scope="col">Édition Spéciale</th></tr></thead>
+    <tbody>
+      <tr><td>Carnets, pages, stylos et papiers</td><td class="yes">Oui</td><td class="yes">Oui</td></tr>
+      <tr><td>Échéances et rappels</td><td>3 documents</td><td class="yes">Illimitées</td></tr>
+      <tr><td>Historique des versions</td><td>5 jours</td><td class="yes">30 jours</td></tr>
+      <tr><td>Audio, formes, pointeur, commentaires</td><td class="yes">Oui</td><td class="yes">Oui</td></tr>
+      <tr><td>Sauvegarde complète et restauration</td><td class="yes">Oui</td><td class="yes">Oui</td></tr>
+      <tr><td>Time Machine<small>Rejouer tout le document</small></td><td>Non</td><td class="yes">Oui</td></tr>
+      <tr><td>Rappel du matin</td><td>Non</td><td class="yes">Oui</td></tr>
+      <tr><td>Travail à plusieurs par fichiers .notespro</td><td>Non</td><td class="yes">Oui</td></tr>
+      <tr><td>Modèles premium</td><td>Non</td><td class="yes">Oui</td></tr>
+      <tr><td>Export PDF sans filigrane</td><td>Non</td><td class="yes">Oui</td></tr>
+      <tr><td>Thèmes personnalisés</td><td>Non</td><td class="yes">Oui</td></tr>
+    </tbody>
+  </table></div>
+  <div class="prices">
+    <div class="price"><strong>4,99 € par mois</strong><span class="muted">Sans engagement.</span></div>
+    <div class="price"><strong>29,99 € par an</strong><span class="muted">Une semaine d’essai gratuite.</span></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">© 2026 Notes Pro. L’application est en français. Apple Pencil est une marque d’Apple Inc.</div></footer>
+
+<script>
+(function(){
+  var c=document.getElementById('gratte'),btn=document.getElementById('reveler'),ctx=c.getContext('2d'),hidden=true;
+  function cover(){
+    var r=c.getBoundingClientRect();c.width=Math.max(1,r.width);c.height=Math.max(1,r.height);
+    ctx.globalCompositeOperation='source-over';
+    ctx.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--cover').trim()||'#aeb5c8';
+    ctx.fillRect(0,0,c.width,c.height);hidden=true;btn.textContent='Révéler la réponse';
+  }
+  function rub(e){
+    if(!(e.buttons||e.pointerType==='touch'))return;
+    var r=c.getBoundingClientRect();ctx.globalCompositeOperation='destination-out';
+    ctx.beginPath();ctx.arc(e.clientX-r.left,e.clientY-r.top,13,0,6.3);ctx.fill();
+  }
+  c.addEventListener('pointerdown',rub);c.addEventListener('pointermove',rub);
+  btn.addEventListener('click',function(){
+    if(hidden){ctx.clearRect(0,0,c.width,c.height);hidden=false;btn.textContent='Cacher à nouveau';}else cover();
+  });
+  cover();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(cover);
+  var t=document.getElementById('temps'),p=document.getElementById('trait');
+  t.addEventListener('input',function(){p.style.strokeDashoffset=100-t.value;});
+})();
+</script>
+</body>
+</html>
