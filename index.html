@@ -34,7 +34,10 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .soon{font-size:.9rem;font-weight:600;padding:8px 14px;border-radius:999px;background:var(--accent-soft);color:var(--ink)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center;padding-block:36px 64px}
 .hero p.lead{font-size:1.2rem;max-width:34ch;margin-top:18px}
-.hero .soon{display:inline-block;margin-top:26px;background:var(--accent);color:var(--on-accent);font-size:1rem;padding:12px 20px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.coffee{display:inline-block;font-weight:600;padding:12px 20px;border-radius:999px;border:2px solid var(--ink);color:var(--ink);text-decoration:none}
+.coffee:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.hero .soon{display:inline-block;background:var(--accent);color:var(--on-accent);font-size:1rem;padding:12px 20px}
 /* la feuille */
 .sheet{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px 20px 22px 54px;
   background-image:repeating-linear-gradient(to bottom,transparent 0 35px,var(--line) 35px 36px);background-position:0 20px;overflow:hidden}
@@ -106,7 +109,7 @@ footer .wrap{padding-block:28px 40px;font-size:.9rem;color:var(--muted)}
   <div>
     <h1>Écrivez à la main. Révisez pour de vrai.</h1>
     <p class="lead">Notes Pro est un cahier pour l’Apple Pencil. Il vous rappelle quoi revoir, cache les réponses pour vous tester et rejoue votre cours.</p>
-    <span class="soon">Bientôt sur l’App Store</span>
+    <div class="cta"><a class="coffee" href="https://buymeacoffee.com/liquidweatherapp" target="_blank" rel="noopener">Offrez-moi un café</a><span class="soon">Bientôt sur l’App Store</span></div>
   </div>
   <div class="sheet" aria-label="Exemple de case à gratter">
     <p class="hand">Révision de géographie</p>
@@ -200,8 +203,8 @@ footer .wrap{padding-block:28px 40px;font-size:.9rem;color:var(--muted)}
     </tbody>
   </table></div>
   <div class="prices">
-    <div class="price"><strong>4,99 € par mois</strong><span class="muted">Sans engagement.</span></div>
-    <div class="price"><strong>29,99 € par an</strong><span class="muted">Une semaine d’essai gratuite.</span></div>
+    <div class="price"><strong>0,99 € par mois</strong><span class="muted">Sans engagement.</span></div>
+    <div class="price"><strong>6,99 € par an</strong><span class="muted">Une semaine d’essai gratuite.</span></div>
   </div>
 </div></section>
 
