@@ -255,12 +255,23 @@ footer .wrap{padding-block:28px 40px;font-size:.9rem;color:var(--muted)}
     if(i>=mots.length)return;
     montre(i);minuterie=setTimeout(function(){auChrono(i+1);},poids[i]*170);
   }
+  if(window.speechSynthesis)window.speechSynthesis.getVoices();
   bt.addEventListener('click',function(){
     var voix=window.speechSynthesis;
     if(enCours){if(voix)voix.cancel();fin();return;}
     enCours=true;lib.textContent='Arrêter';
     if(!voix||!window.SpeechSynthesisUtterance){auChrono(0);setTimeout(function(){if(enCours)fin();},3600);return;}
-    var u=new SpeechSynthesisUtterance(texte);u.lang='fr-FR';u.rate=0.9;
+    var u=new SpeechSynthesisUtterance(texte);u.lang='fr-FR';u.rate=0.95;
+    var meilleure=null,note=-1;
+    (voix.getVoices()||[]).forEach(function(v){
+      if(!/^fr/i.test(v.lang))return;
+      var n=0;
+      if(/premium|enhanced|natural|neural|siri|am[ée]lior/i.test(v.name))n+=4;
+      if(/google/i.test(v.name))n+=2;
+      if(/^fr[-_]FR/i.test(v.lang))n+=1;
+      if(n>note){note=n;meilleure=v;}
+    });
+    if(meilleure)u.voice=meilleure;
     u.onstart=function(){auChrono(0);};
     u.onboundary=function(e){
       if(e.name&&e.name!=='word')return;
