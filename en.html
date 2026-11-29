@@ -37,7 +37,11 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center;padding-block:36px 64px}
 .hero p.lead{font-size:1.2rem;max-width:34ch;margin-top:18px}
 .top{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-.lang{font:600 .9rem var(--body);color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:7px 10px;cursor:pointer}
+.langw{position:relative;display:inline-flex}
+.langw::after{content:"";position:absolute;right:14px;top:50%;width:6px;height:6px;margin-top:-5px;border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(45deg);pointer-events:none}
+.lang{-webkit-appearance:none;appearance:none;margin:0;font:600 .9rem/1.55 var(--body);color:var(--ink);background:transparent;border:2px solid var(--ink);border-radius:999px;padding:6px 34px 6px 14px;cursor:pointer}
+.lang:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.lang option{color:#1b2338;background:#fff}
 .top .coffee{font-size:.9rem;padding:6px 14px}
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
 .coffee{display:inline-block;font-weight:600;padding:12px 20px;border-radius:999px;border:2px solid var(--ink);color:var(--ink);text-decoration:none}
@@ -129,7 +133,7 @@ footer .wrap{padding-block:28px 40px;font-size:.9rem;color:var(--muted)}
     <picture><source srcset="icone-sombre.png" media="(prefers-color-scheme: dark)"><img src="icone.png" width="40" height="40" alt=""></picture>
     Plume Pro
   </div>
-  <div class="top"><select class="lang" aria-label="Langue / Language" onchange="location.href=this.value"><option value="./">Français</option><option value="en.html" selected>English</option></select><a class="coffee" href="https://buymeacoffee.com/liquidweatherapp" target="_blank" rel="noopener">Buy me a coffee</a><span class="soon">Coming soon to the App Store</span></div>
+  <div class="top"><span class="langw"><select class="lang" aria-label="Langue / Language" onchange="location.href=this.value"><option value="./">Français</option><option value="en.html" selected>English</option></select></span><a class="coffee" href="https://buymeacoffee.com/liquidweatherapp" target="_blank" rel="noopener">Buy me a coffee</a><span class="soon">Coming soon to the App Store</span></div>
 </div></header>
 
 <section class="hero"><div class="wrap">
