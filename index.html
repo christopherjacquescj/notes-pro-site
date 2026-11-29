@@ -6,7 +6,19 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Plume Pro, le cahier pour Apple Pencil qui vous aide à réviser : échéances, cases à gratter, son qui suit l’écriture, Time Machine.">
-<style>html{-webkit-text-size-adjust:100%}body{margin:0}img{max-width:100%}</style>
+<style>html{-webkit-text-size-adjust:100%}body{margin:0}img{max-width:100%}.shots-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 20px}
+.devs{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:var(--paper);border:1px solid var(--line)}
+.devs button{font:600 .95rem var(--body);color:var(--ink);background:transparent;border:0;border-radius:999px;padding:8px 16px;cursor:pointer}
+.devs button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+.devs button:focus-visible,.shots:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.shots{display:grid;grid-auto-flow:column;grid-auto-columns:min(82%,560px);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:24px;padding-bottom:14px;overscroll-behavior-x:contain}
+.shots.phone{grid-auto-columns:min(56%,230px)}
+.shots[hidden]{display:none}
+.shots figure{margin:0;scroll-snap-align:start;display:flex;flex-direction:column;gap:8px;min-width:0}
+.shots img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--line);background:var(--paper)}
+.shots.phone img{border-radius:24px}
+.shots figcaption{font-weight:600}
+</style>
 <title>Plume Pro</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Figtree:wght@400;500;600;700&family=Caveat:wght@500;700&display=swap">
 <style>
@@ -157,6 +169,19 @@ footer .wrap{padding-block:28px 40px;font-size:.9rem;color:var(--muted)}
     </div>
   </div>
 </div></section>
+
+<section id="captures"><div class="wrap">
+  <div class="shots-head"><div><h2>Voir l’app</h2><p class="muted" style="margin-top:10px">Voici Plume Pro sur iPad et sur iPhone.</p></div>
+  <div class="devs" role="group" aria-label="Appareil"><button type="button" data-dev="ipad" aria-pressed="true">iPad</button><button type="button" data-dev="iphone" aria-pressed="false">iPhone</button></div></div>
+  <div class="shots" id="shots-ipad" tabindex="0" aria-label="Faites défiler pour voir les autres captures."><figure><img src="captures/fr/ipad-library.jpg" width="1376" height="1032" loading="lazy" decoding="async" alt="Capture d’écran de Plume Pro : tous vos carnets"><figcaption>Tous vos carnets</figcaption></figure><figure><img src="captures/fr/ipad-planner.jpg" width="1376" height="1032" loading="lazy" decoding="async" alt="Capture d’écran de Plume Pro : un planning à remplir"><figcaption>Un planning à remplir</figcaption></figure><figure><img src="captures/fr/ipad-physics.jpg" width="1376" height="1032" loading="lazy" decoding="async" alt="Capture d’écran de Plume Pro : des cours clairs"><figcaption>Des cours clairs</figcaption></figure><figure><img src="captures/fr/ipad-revision.jpg" width="1376" height="1032" loading="lazy" decoding="async" alt="Capture d’écran de Plume Pro : des réponses cachées pour réviser"><figcaption>Des réponses cachées pour réviser</figcaption></figure><figure><img src="captures/fr/ipad-overdue.jpg" width="1376" height="1032" loading="lazy" decoding="async" alt="Capture d’écran de Plume Pro : ce qu’il faut revoir"><figcaption>Ce qu’il faut revoir</figcaption></figure><figure><img src="captures/fr/ipad-time.jpg" width="1376" height="1032" loading="lazy" decoding="async" alt="Capture d’écran de Plume Pro : remonter le temps"><figcaption>Remonter le temps</figcaption></figure><figure><img src="captures/fr/ipad-photo.jpg" width="1376" height="1032" loading="lazy" decoding="async" alt="Capture d’écran de Plume Pro : retoucher une photo"><figcaption>Retoucher une photo</figcaption></figure><figure><img src="captures/fr/ipad-photo-filters.jpg" width="1376" height="1032" loading="lazy" decoding="async" alt="Capture d’écran de Plume Pro : des filtres pour vos photos"><figcaption>Des filtres pour vos photos</figcaption></figure><figure><img src="captures/fr/ipad-market.jpg" width="1376" height="1032" loading="lazy" decoding="async" alt="Capture d’écran de Plume Pro : des modèles prêts à l’emploi"><figcaption>Des modèles prêts à l’emploi</figcaption></figure></div>
+  <div class="shots phone" id="shots-iphone" hidden tabindex="0" aria-label="Faites défiler pour voir les autres captures."><figure><img src="captures/fr/iphone-library.jpg" width="600" height="1304" loading="lazy" decoding="async" alt="Capture d’écran de Plume Pro : tous vos carnets"><figcaption>Tous vos carnets</figcaption></figure><figure><img src="captures/fr/iphone-planner.jpg" width="600" height="1304" loading="lazy" decoding="async" alt="Capture d’écran de Plume Pro : un planning à remplir"><figcaption>Un planning à remplir</figcaption></figure><figure><img src="captures/fr/iphone-physics.jpg" width="600" height="1304" loading="lazy" decoding="async" alt="Capture d’écran de Plume Pro : des cours clairs"><figcaption>Des cours clairs</figcaption></figure><figure><img src="captures/fr/iphone-revision.jpg" width="600" height="1304" loading="lazy" decoding="async" alt="Capture d’écran de Plume Pro : des réponses cachées pour réviser"><figcaption>Des réponses cachées pour réviser</figcaption></figure><figure><img src="captures/fr/iphone-overdue.jpg" width="600" height="1304" loading="lazy" decoding="async" alt="Capture d’écran de Plume Pro : ce qu’il faut revoir"><figcaption>Ce qu’il faut revoir</figcaption></figure><figure><img src="captures/fr/iphone-time.jpg" width="600" height="1304" loading="lazy" decoding="async" alt="Capture d’écran de Plume Pro : remonter le temps"><figcaption>Remonter le temps</figcaption></figure><figure><img src="captures/fr/iphone-photo.jpg" width="600" height="1304" loading="lazy" decoding="async" alt="Capture d’écran de Plume Pro : retoucher une photo"><figcaption>Retoucher une photo</figcaption></figure><figure><img src="captures/fr/iphone-photo-filters.jpg" width="600" height="1304" loading="lazy" decoding="async" alt="Capture d’écran de Plume Pro : des filtres pour vos photos"><figcaption>Des filtres pour vos photos</figcaption></figure><figure><img src="captures/fr/iphone-market.jpg" width="600" height="1304" loading="lazy" decoding="async" alt="Capture d’écran de Plume Pro : des modèles prêts à l’emploi"><figcaption>Des modèles prêts à l’emploi</figcaption></figure></div>
+  <p class="hint">Faites défiler pour voir les autres captures.</p>
+</div></section>
+<script>
+(function(){var bs=document.querySelectorAll('.devs button');
+for(var i=0;i<bs.length;i++)bs[i].addEventListener('click',function(){var me=this;
+for(var j=0;j<bs.length;j++){var on=bs[j]===me;bs[j].setAttribute('aria-pressed',on?'true':'false');document.getElementById('shots-'+bs[j].getAttribute('data-dev')).hidden=!on;}});})();
+</script>
 
 <section class="band"><div class="wrap">
   <h2>Quatre choses que votre cahier ne faisait pas</h2>
