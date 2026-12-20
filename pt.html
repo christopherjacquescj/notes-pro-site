@@ -96,6 +96,10 @@
 @media (prefers-reduced-motion: reduce){.nq-panel *,.na-map *,.nl *,.nc *{animation:none!important}.nc-page p span{clip-path:none}.na-n,.na-map line{opacity:1;stroke-dashoffset:0}}
 @media (min-width:701px){#nouveautes .obs{grid-template-columns:repeat(2,minmax(0,1fr));max-width:820px;margin-inline:auto}}
 [dir=rtl] .nc-page p span{animation:none;clip-path:none}[dir=rtl] .nc-tag{display:none}
+.pv{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;font-size:13px;font-weight:800;vertical-align:middle}
+.pv svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.pv-ok,.pv-3{background:#34c759;color:#0b3d17}.pv-pro{background:#c08457}.pv-no{color:var(--muted);font-weight:700}
+.pnote{margin-top:12px;font-size:.85rem;color:var(--muted);max-width:70ch}
 </style>
 <title>Plume Pro</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Figtree:wght@400;500;600;700&family=Pinyon+Script&display=swap">
@@ -446,19 +450,27 @@ footer .wrap{padding-block:28px 40px;font-size:.9rem;color:var(--muted)}
   <div class="scroll"><table>
     <thead><tr><th scope="col">Função</th><th scope="col">Gratuito</th><th scope="col">Edição especial</th></tr></thead>
     <tbody>
-      <tr><td>Cadernos, páginas, canetas e papéis</td><td class="yes">Sim</td><td class="yes">Sim</td></tr>
-      <tr><td>Datas de revisão e lembretes</td><td>3 documentos</td><td class="yes">Ilimitado</td></tr>
-      <tr><td>Histórico de versões</td><td>5 dias</td><td class="yes">30 dias</td></tr>
-      <tr><td>Áudio, formas, ponteiro, comentários</td><td class="yes">Sim</td><td class="yes">Sim</td></tr>
-      <tr><td>Cópia de segurança completa e restauro</td><td class="yes">Sim</td><td class="yes">Sim</td></tr>
-      <tr><td>Voltar atrás no tempo<small>Repita todo o documento</small></td><td>3 tentativas</td><td class="yes">Sim</td></tr>
-      <tr><td>Lembrete matinal</td><td>Não</td><td class="yes">Sim</td></tr>
-      <tr><td>Trabalho em equipa com ficheiros .notespro</td><td>Não</td><td class="yes">Sim</td></tr>
-      <tr><td>Modelos premium</td><td>Não</td><td class="yes">Sim</td></tr>
-      <tr><td>Exportação PDF sem marca de água</td><td>Não</td><td class="yes">Sim</td></tr>
-      <tr><td>Temas personalizados</td><td>Não</td><td class="yes">Sim</td></tr>
+      <tr><td>Cadernos, páginas, canetas e papéis</td><td><span class="pv pv-ok" role="img" aria-label="Incluído"><svg viewBox="0 0 24 24"><path d="M7 12.5l3.200 3L17 9"/></svg></span></td><td><span class="pv pv-pro" role="img" aria-label="Incluído"><svg viewBox="0 0 24 24"><path d="M7 12.5l3.200 3L17 9"/></svg></span></td></tr>
+      <tr><td>Prazos e lembretes<small>3 documentos ativos</small></td><td><span class="pv pv-3" role="img" aria-label="3 tentativas grátis">3</span></td><td><span class="pv pv-pro" role="img" aria-label="Incluído"><svg viewBox="0 0 24 24"><path d="M7 12.5l3.200 3L17 9"/></svg></span></td></tr>
+      <tr><td>Histórico de versões · 5 dias<small>Consulta e restauro incluídos</small></td><td><span class="pv pv-ok" role="img" aria-label="Incluído"><svg viewBox="0 0 24 24"><path d="M7 12.5l3.200 3L17 9"/></svg></span></td><td><span class="pv pv-pro" role="img" aria-label="Incluído"><svg viewBox="0 0 24 24"><path d="M7 12.5l3.200 3L17 9"/></svg></span></td></tr>
+      <tr><td>Áudio, formas, ponteiro, comentários</td><td><span class="pv pv-ok" role="img" aria-label="Incluído"><svg viewBox="0 0 24 24"><path d="M7 12.5l3.200 3L17 9"/></svg></span></td><td><span class="pv pv-pro" role="img" aria-label="Incluído"><svg viewBox="0 0 24 24"><path d="M7 12.5l3.200 3L17 9"/></svg></span></td></tr>
+      <tr><td>Cópia de segurança completa e restauro</td><td><span class="pv pv-ok" role="img" aria-label="Incluído"><svg viewBox="0 0 24 24"><path d="M7 12.5l3.200 3L17 9"/></svg></span></td><td><span class="pv pv-pro" role="img" aria-label="Incluído"><svg viewBox="0 0 24 24"><path d="M7 12.5l3.200 3L17 9"/></svg></span></td></tr>
+      <tr><td>Histórico alargado · 30 dias<small>Guardado para todos, mesmo antes da subscrição</small></td><td><span class="pv-no" role="img" aria-label="Não incluído">—</span></td><td><span class="pv pv-pro" role="img" aria-label="Incluído"><svg viewBox="0 0 24 24"><path d="M7 12.5l3.200 3L17 9"/></svg></span></td></tr>
+      <tr><td>Voltar atrás no tempo<small>Reprodução completa e restauro como cópia · 3 tentativas gratuitas</small></td><td><span class="pv pv-3" role="img" aria-label="3 tentativas grátis">3</span></td><td><span class="pv pv-pro" role="img" aria-label="Incluído"><svg viewBox="0 0 24 24"><path d="M7 12.5l3.200 3L17 9"/></svg></span></td></tr>
+      <tr><td>Modo de questionário *<small>Questionários gerados a partir das suas notas e PDF · 3 tentativas gratuitas</small></td><td><span class="pv pv-3" role="img" aria-label="3 tentativas grátis">3</span></td><td><span class="pv pv-pro" role="img" aria-label="Incluído"><svg viewBox="0 0 24 24"><path d="M7 12.5l3.200 3L17 9"/></svg></span></td></tr>
+      <tr><td>Plume Atlas *<small>Mapa de ideias dos seus cadernos · 3 tentativas grátis</small></td><td><span class="pv pv-3" role="img" aria-label="3 tentativas grátis">3</span></td><td><span class="pv pv-pro" role="img" aria-label="Incluído"><svg viewBox="0 0 24 24"><path d="M7 12.5l3.200 3L17 9"/></svg></span></td></tr>
+      <tr><td>Ink Capture<small>As suas notas em papel convertidas em tinta editável</small></td><td><span class="pv-no" role="img" aria-label="Não incluído">—</span></td><td><span class="pv pv-pro" role="img" aria-label="Incluído"><svg viewBox="0 0 24 24"><path d="M7 12.5l3.200 3L17 9"/></svg></span></td></tr>
+      <tr><td>Prazos ilimitados + lembrete matinal</td><td><span class="pv-no" role="img" aria-label="Não incluído">—</span></td><td><span class="pv pv-pro" role="img" aria-label="Incluído"><svg viewBox="0 0 24 24"><path d="M7 12.5l3.200 3L17 9"/></svg></span></td></tr>
+      <tr><td>Colaboração em direto<small>Em dupla num caderno · 3 cadernos gratuitos, ilimitados depois</small></td><td><span class="pv pv-3" role="img" aria-label="3 tentativas grátis">3</span></td><td><span class="pv pv-pro" role="img" aria-label="Incluído"><svg viewBox="0 0 24 24"><path d="M7 12.5l3.200 3L17 9"/></svg></span></td></tr>
+      <tr><td>Partilha de pastas<small>Colabore numa pasta inteira · receção gratuita</small></td><td><span class="pv-no" role="img" aria-label="Não incluído">—</span></td><td><span class="pv pv-pro" role="img" aria-label="Incluído"><svg viewBox="0 0 24 24"><path d="M7 12.5l3.200 3L17 9"/></svg></span></td></tr>
+      <tr><td>Modelos premium do Marketplace</td><td><span class="pv-no" role="img" aria-label="Não incluído">—</span></td><td><span class="pv pv-pro" role="img" aria-label="Incluído"><svg viewBox="0 0 24 24"><path d="M7 12.5l3.200 3L17 9"/></svg></span></td></tr>
+      <tr><td>Exportação de PDF sem marca de água</td><td><span class="pv-no" role="img" aria-label="Não incluído">—</span></td><td><span class="pv pv-pro" role="img" aria-label="Incluído"><svg viewBox="0 0 24 24"><path d="M7 12.5l3.200 3L17 9"/></svg></span></td></tr>
+      <tr><td>Temas personalizados</td><td><span class="pv-no" role="img" aria-label="Não incluído">—</span></td><td><span class="pv pv-pro" role="img" aria-label="Incluído"><svg viewBox="0 0 24 24"><path d="M7 12.5l3.200 3L17 9"/></svg></span></td></tr>
+      <tr><td>Autocolantes exclusivos para agendas<small>180 autocolantes originais: estações, etiquetas, washi tape, trackers</small></td><td><span class="pv-no" role="img" aria-label="Não incluído">—</span></td><td><span class="pv pv-pro" role="img" aria-label="Incluído"><svg viewBox="0 0 24 24"><path d="M7 12.5l3.200 3L17 9"/></svg></span></td></tr>
+      <tr><td>Personalização de pastas<small>Texturas, cores e autocolantes decorativos</small></td><td><span class="pv-no" role="img" aria-label="Não incluído">—</span></td><td><span class="pv pv-pro" role="img" aria-label="Incluído"><svg viewBox="0 0 24 24"><path d="M7 12.5l3.200 3L17 9"/></svg></span></td></tr>
     </tbody>
   </table></div>
+  <p class="pnote">* Funcionalidade do Apple Intelligence. Requer um dispositivo compatível com o Apple Intelligence ativado. Disponível consoante o país e o idioma.</p>
   <div class="prices">
     <div class="price"><strong>0,99 € por mês</strong><span class="muted">Cancele quando quiser.</span></div>
     <div class="price"><strong>6,99 € por ano</strong><span class="muted">Uma semana de teste grátis.</span></div>

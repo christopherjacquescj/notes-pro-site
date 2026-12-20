@@ -96,6 +96,10 @@
 @media (prefers-reduced-motion: reduce){.nq-panel *,.na-map *,.nl *,.nc *{animation:none!important}.nc-page p span{clip-path:none}.na-n,.na-map line{opacity:1;stroke-dashoffset:0}}
 @media (min-width:701px){#nouveautes .obs{grid-template-columns:repeat(2,minmax(0,1fr));max-width:820px;margin-inline:auto}}
 [dir=rtl] .nc-page p span{animation:none;clip-path:none}[dir=rtl] .nc-tag{display:none}
+.pv{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;font-size:13px;font-weight:800;vertical-align:middle}
+.pv svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.pv-ok,.pv-3{background:#34c759;color:#0b3d17}.pv-pro{background:#c08457}.pv-no{color:var(--muted);font-weight:700}
+.pnote{margin-top:12px;font-size:.85rem;color:var(--muted);max-width:70ch}
 </style>
 <title>Plume Pro</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Figtree:wght@400;500;600;700&family=Pinyon+Script&display=swap">
@@ -446,19 +450,27 @@ footer .wrap{padding-block:28px 40px;font-size:.9rem;color:var(--muted)}
   <div class="scroll"><table>
     <thead><tr><th scope="col">機能</th><th scope="col">無料</th><th scope="col">スペシャルエディション</th></tr></thead>
     <tbody>
-      <tr><td>ノート、ページ、ペン、用紙</td><td class="yes">あり</td><td class="yes">あり</td></tr>
-      <tr><td>復習の期限とリマインダー</td><td>3つの書類</td><td class="yes">無制限</td></tr>
-      <tr><td>バージョン履歴</td><td>5日間</td><td class="yes">30日間</td></tr>
-      <tr><td>オーディオ、図形、ポインタ、コメント</td><td class="yes">あり</td><td class="yes">あり</td></tr>
-      <tr><td>完全バックアップと復元</td><td class="yes">あり</td><td class="yes">あり</td></tr>
-      <tr><td>時間を巻き戻す<small>書類全体を再生</small></td><td>3回まで</td><td class="yes">あり</td></tr>
-      <tr><td>朝のリマインダー</td><td>なし</td><td class="yes">あり</td></tr>
-      <tr><td>.notesproファイルで共同作業</td><td>なし</td><td class="yes">あり</td></tr>
-      <tr><td>プレミアムテンプレート</td><td>なし</td><td class="yes">あり</td></tr>
-      <tr><td>透かしなしのPDF書き出し</td><td>なし</td><td class="yes">あり</td></tr>
-      <tr><td>カスタムテーマ</td><td>なし</td><td class="yes">あり</td></tr>
+      <tr><td>ノート、ページ、ペン、用紙</td><td><span class="pv pv-ok" role="img" aria-label="含まれる"><svg viewBox="0 0 24 24"><path d="M7 12.5l3.200 3L17 9"/></svg></span></td><td><span class="pv pv-pro" role="img" aria-label="含まれる"><svg viewBox="0 0 24 24"><path d="M7 12.5l3.200 3L17 9"/></svg></span></td></tr>
+      <tr><td>締め切りとリマインダー<small>アクティブなドキュメント3件</small></td><td><span class="pv pv-3" role="img" aria-label="3回まで無料">3</span></td><td><span class="pv pv-pro" role="img" aria-label="含まれる"><svg viewBox="0 0 24 24"><path d="M7 12.5l3.200 3L17 9"/></svg></span></td></tr>
+      <tr><td>バージョン履歴 · 5日間<small>閲覧と復元が含まれます</small></td><td><span class="pv pv-ok" role="img" aria-label="含まれる"><svg viewBox="0 0 24 24"><path d="M7 12.5l3.200 3L17 9"/></svg></span></td><td><span class="pv pv-pro" role="img" aria-label="含まれる"><svg viewBox="0 0 24 24"><path d="M7 12.5l3.200 3L17 9"/></svg></span></td></tr>
+      <tr><td>オーディオ、図形、ポインタ、コメント</td><td><span class="pv pv-ok" role="img" aria-label="含まれる"><svg viewBox="0 0 24 24"><path d="M7 12.5l3.200 3L17 9"/></svg></span></td><td><span class="pv pv-pro" role="img" aria-label="含まれる"><svg viewBox="0 0 24 24"><path d="M7 12.5l3.200 3L17 9"/></svg></span></td></tr>
+      <tr><td>完全バックアップと復元</td><td><span class="pv pv-ok" role="img" aria-label="含まれる"><svg viewBox="0 0 24 24"><path d="M7 12.5l3.200 3L17 9"/></svg></span></td><td><span class="pv pv-pro" role="img" aria-label="含まれる"><svg viewBox="0 0 24 24"><path d="M7 12.5l3.200 3L17 9"/></svg></span></td></tr>
+      <tr><td>拡張履歴 · 30日間<small>登録前のものも含め、全員分が保存されます</small></td><td><span class="pv-no" role="img" aria-label="含まれない">—</span></td><td><span class="pv pv-pro" role="img" aria-label="含まれる"><svg viewBox="0 0 24 24"><path d="M7 12.5l3.200 3L17 9"/></svg></span></td></tr>
+      <tr><td>時間を巻き戻す<small>最初から最後まで再生、コピーとして復元 · 3回無料でお試し</small></td><td><span class="pv pv-3" role="img" aria-label="3回まで無料">3</span></td><td><span class="pv pv-pro" role="img" aria-label="含まれる"><svg viewBox="0 0 24 24"><path d="M7 12.5l3.200 3L17 9"/></svg></span></td></tr>
+      <tr><td>選択式クイズモード *<small>メモやPDFから選択式クイズを生成 · 3回無料でお試し</small></td><td><span class="pv pv-3" role="img" aria-label="3回まで無料">3</span></td><td><span class="pv pv-pro" role="img" aria-label="含まれる"><svg viewBox="0 0 24 24"><path d="M7 12.5l3.200 3L17 9"/></svg></span></td></tr>
+      <tr><td>Plume Atlas *<small>ノートのアイデアマップ · 3回まで無料</small></td><td><span class="pv pv-3" role="img" aria-label="3回まで無料">3</span></td><td><span class="pv pv-pro" role="img" aria-label="含まれる"><svg viewBox="0 0 24 24"><path d="M7 12.5l3.200 3L17 9"/></svg></span></td></tr>
+      <tr><td>Ink Capture<small>紙のノートを編集できるインクに変換</small></td><td><span class="pv-no" role="img" aria-label="含まれない">—</span></td><td><span class="pv pv-pro" role="img" aria-label="含まれる"><svg viewBox="0 0 24 24"><path d="M7 12.5l3.200 3L17 9"/></svg></span></td></tr>
+      <tr><td>締め切り無制限 + 朝のリマインダー</td><td><span class="pv-no" role="img" aria-label="含まれない">—</span></td><td><span class="pv pv-pro" role="img" aria-label="含まれる"><svg viewBox="0 0 24 24"><path d="M7 12.5l3.200 3L17 9"/></svg></span></td></tr>
+      <tr><td>リアルタイムコラボレーション<small>ふたりで1冊のノートを共有 · 無料は3冊まで、以降は無制限</small></td><td><span class="pv pv-3" role="img" aria-label="3回まで無料">3</span></td><td><span class="pv pv-pro" role="img" aria-label="含まれる"><svg viewBox="0 0 24 24"><path d="M7 12.5l3.200 3L17 9"/></svg></span></td></tr>
+      <tr><td>フォルダ共有<small>フォルダごと共同編集 · 受け取りは無料</small></td><td><span class="pv-no" role="img" aria-label="含まれない">—</span></td><td><span class="pv pv-pro" role="img" aria-label="含まれる"><svg viewBox="0 0 24 24"><path d="M7 12.5l3.200 3L17 9"/></svg></span></td></tr>
+      <tr><td>マーケットプレイスのプレミアムテンプレート</td><td><span class="pv-no" role="img" aria-label="含まれない">—</span></td><td><span class="pv pv-pro" role="img" aria-label="含まれる"><svg viewBox="0 0 24 24"><path d="M7 12.5l3.200 3L17 9"/></svg></span></td></tr>
+      <tr><td>透かしなしのPDF書き出し</td><td><span class="pv-no" role="img" aria-label="含まれない">—</span></td><td><span class="pv pv-pro" role="img" aria-label="含まれる"><svg viewBox="0 0 24 24"><path d="M7 12.5l3.200 3L17 9"/></svg></span></td></tr>
+      <tr><td>カスタムテーマ</td><td><span class="pv-no" role="img" aria-label="含まれない">—</span></td><td><span class="pv pv-pro" role="img" aria-label="含まれる"><svg viewBox="0 0 24 24"><path d="M7 12.5l3.200 3L17 9"/></svg></span></td></tr>
+      <tr><td>手帳用の限定ステッカー<small>オリジナルステッカー180種: 季節、ラベル、マスキングテープ、トラッカー</small></td><td><span class="pv-no" role="img" aria-label="含まれない">—</span></td><td><span class="pv pv-pro" role="img" aria-label="含まれる"><svg viewBox="0 0 24 24"><path d="M7 12.5l3.200 3L17 9"/></svg></span></td></tr>
+      <tr><td>フォルダのカスタマイズ<small>質感、色、デコレーションステッカー</small></td><td><span class="pv-no" role="img" aria-label="含まれない">—</span></td><td><span class="pv pv-pro" role="img" aria-label="含まれる"><svg viewBox="0 0 24 24"><path d="M7 12.5l3.200 3L17 9"/></svg></span></td></tr>
     </tbody>
   </table></div>
+  <p class="pnote">* Apple Intelligenceの機能です。Apple Intelligenceをオンにした対応デバイスが必要です。国や言語によってはご利用いただけません。</p>
   <div class="prices">
     <div class="price"><strong>月額0.99ユーロ</strong><span class="muted">いつでも解約できます。</span></div>
     <div class="price"><strong>年額6.99ユーロ</strong><span class="muted">1週間の無料トライアル。</span></div>

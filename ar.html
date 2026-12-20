@@ -96,6 +96,10 @@
 @media (prefers-reduced-motion: reduce){.nq-panel *,.na-map *,.nl *,.nc *{animation:none!important}.nc-page p span{clip-path:none}.na-n,.na-map line{opacity:1;stroke-dashoffset:0}}
 @media (min-width:701px){#nouveautes .obs{grid-template-columns:repeat(2,minmax(0,1fr));max-width:820px;margin-inline:auto}}
 [dir=rtl] .nc-page p span{animation:none;clip-path:none}[dir=rtl] .nc-tag{display:none}
+.pv{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;font-size:13px;font-weight:800;vertical-align:middle}
+.pv svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.pv-ok,.pv-3{background:#34c759;color:#0b3d17}.pv-pro{background:#c08457}.pv-no{color:var(--muted);font-weight:700}
+.pnote{margin-top:12px;font-size:.85rem;color:var(--muted);max-width:70ch}
 </style>
 <title>Plume Pro</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Figtree:wght@400;500;600;700&family=Pinyon+Script&display=swap">
@@ -446,19 +450,27 @@ footer .wrap{padding-block:28px 40px;font-size:.9rem;color:var(--muted)}
   <div class="scroll"><table>
     <thead><tr><th scope="col">الميزة</th><th scope="col">مجاني</th><th scope="col">الإصدار الخاص</th></tr></thead>
     <tbody>
-      <tr><td>الدفاتر والصفحات والأقلام والأوراق</td><td class="yes">نعم</td><td class="yes">نعم</td></tr>
-      <tr><td>مواعيد المراجعة والتذكيرات</td><td>3 مستندات</td><td class="yes">غير محدود</td></tr>
-      <tr><td>سجل الإصدارات</td><td>5 أيام</td><td class="yes">30 يومًا</td></tr>
-      <tr><td>الصوت والأشكال والمؤشر والتعليقات</td><td class="yes">نعم</td><td class="yes">نعم</td></tr>
-      <tr><td>النسخ الاحتياطي الكامل والاستعادة</td><td class="yes">نعم</td><td class="yes">نعم</td></tr>
-      <tr><td>العودة بالزمن<small>إعادة تشغيل المستند بالكامل</small></td><td>3 محاولات</td><td class="yes">نعم</td></tr>
-      <tr><td>تذكير صباحي</td><td>لا</td><td class="yes">نعم</td></tr>
-      <tr><td>العمل الجماعي بملفات ‎.notespro</td><td>لا</td><td class="yes">نعم</td></tr>
-      <tr><td>قوالب مميزة</td><td>لا</td><td class="yes">نعم</td></tr>
-      <tr><td>تصدير PDF بلا علامة مائية</td><td>لا</td><td class="yes">نعم</td></tr>
-      <tr><td>سمات مخصصة</td><td>لا</td><td class="yes">نعم</td></tr>
+      <tr><td>الدفاتر والصفحات والأقلام والأوراق</td><td><span class="pv pv-ok" role="img" aria-label="مضمّن"><svg viewBox="0 0 24 24"><path d="M7 12.5l3.200 3L17 9"/></svg></span></td><td><span class="pv pv-pro" role="img" aria-label="مضمّن"><svg viewBox="0 0 24 24"><path d="M7 12.5l3.200 3L17 9"/></svg></span></td></tr>
+      <tr><td>المواعيد النهائية والتذكيرات<small>٣ مستندات نشطة</small></td><td><span class="pv pv-3" role="img" aria-label="3 محاولات مجانية">3</span></td><td><span class="pv pv-pro" role="img" aria-label="مضمّن"><svg viewBox="0 0 24 24"><path d="M7 12.5l3.200 3L17 9"/></svg></span></td></tr>
+      <tr><td>سجل الإصدارات · ٥ أيام<small>يشمل العرض والاستعادة</small></td><td><span class="pv pv-ok" role="img" aria-label="مضمّن"><svg viewBox="0 0 24 24"><path d="M7 12.5l3.200 3L17 9"/></svg></span></td><td><span class="pv pv-pro" role="img" aria-label="مضمّن"><svg viewBox="0 0 24 24"><path d="M7 12.5l3.200 3L17 9"/></svg></span></td></tr>
+      <tr><td>الصوت والأشكال والمؤشر والتعليقات</td><td><span class="pv pv-ok" role="img" aria-label="مضمّن"><svg viewBox="0 0 24 24"><path d="M7 12.5l3.200 3L17 9"/></svg></span></td><td><span class="pv pv-pro" role="img" aria-label="مضمّن"><svg viewBox="0 0 24 24"><path d="M7 12.5l3.200 3L17 9"/></svg></span></td></tr>
+      <tr><td>النسخ الاحتياطي الكامل والاستعادة</td><td><span class="pv pv-ok" role="img" aria-label="مضمّن"><svg viewBox="0 0 24 24"><path d="M7 12.5l3.200 3L17 9"/></svg></span></td><td><span class="pv pv-pro" role="img" aria-label="مضمّن"><svg viewBox="0 0 24 24"><path d="M7 12.5l3.200 3L17 9"/></svg></span></td></tr>
+      <tr><td>سجل موسّع · ٣٠ يومًا<small>محفوظ للجميع، حتى قبل الاشتراك</small></td><td><span class="pv-no" role="img" aria-label="غير مضمّن">—</span></td><td><span class="pv pv-pro" role="img" aria-label="مضمّن"><svg viewBox="0 0 24 24"><path d="M7 12.5l3.200 3L17 9"/></svg></span></td></tr>
+      <tr><td>العودة بالزمن<small>إعادة تشغيل كاملة واستعادة كنسخة · ٣ تجارب مجانية</small></td><td><span class="pv pv-3" role="img" aria-label="3 محاولات مجانية">3</span></td><td><span class="pv pv-pro" role="img" aria-label="مضمّن"><svg viewBox="0 0 24 24"><path d="M7 12.5l3.200 3L17 9"/></svg></span></td></tr>
+      <tr><td>وضع الاختيار من متعدد *<small>اختبارات اختيار من متعدد من ملاحظاتك وملفات PDF · ٣ تجارب مجانية</small></td><td><span class="pv pv-3" role="img" aria-label="3 محاولات مجانية">3</span></td><td><span class="pv pv-pro" role="img" aria-label="مضمّن"><svg viewBox="0 0 24 24"><path d="M7 12.5l3.200 3L17 9"/></svg></span></td></tr>
+      <tr><td>Plume Atlas *<small>خريطة أفكار دفاترك · 3 محاولات مجانية</small></td><td><span class="pv pv-3" role="img" aria-label="3 محاولات مجانية">3</span></td><td><span class="pv pv-pro" role="img" aria-label="مضمّن"><svg viewBox="0 0 24 24"><path d="M7 12.5l3.200 3L17 9"/></svg></span></td></tr>
+      <tr><td>Ink Capture<small>ملاحظاتك الورقية تتحول إلى حبر قابل للتعديل</small></td><td><span class="pv-no" role="img" aria-label="غير مضمّن">—</span></td><td><span class="pv pv-pro" role="img" aria-label="مضمّن"><svg viewBox="0 0 24 24"><path d="M7 12.5l3.200 3L17 9"/></svg></span></td></tr>
+      <tr><td>مواعيد نهائية غير محدودة + تذكير صباحي</td><td><span class="pv-no" role="img" aria-label="غير مضمّن">—</span></td><td><span class="pv pv-pro" role="img" aria-label="مضمّن"><svg viewBox="0 0 24 24"><path d="M7 12.5l3.200 3L17 9"/></svg></span></td></tr>
+      <tr><td>التعاون المباشر<small>شخصان على دفتر واحد · ٣ دفاتر مجانية، ثم بلا حدود</small></td><td><span class="pv pv-3" role="img" aria-label="3 محاولات مجانية">3</span></td><td><span class="pv pv-pro" role="img" aria-label="مضمّن"><svg viewBox="0 0 24 24"><path d="M7 12.5l3.200 3L17 9"/></svg></span></td></tr>
+      <tr><td>مشاركة المجلدات<small>تعاون على مجلد بأكمله · الاستلام مجاني</small></td><td><span class="pv-no" role="img" aria-label="غير مضمّن">—</span></td><td><span class="pv pv-pro" role="img" aria-label="مضمّن"><svg viewBox="0 0 24 24"><path d="M7 12.5l3.200 3L17 9"/></svg></span></td></tr>
+      <tr><td>قوالب المتجر المميزة</td><td><span class="pv-no" role="img" aria-label="غير مضمّن">—</span></td><td><span class="pv pv-pro" role="img" aria-label="مضمّن"><svg viewBox="0 0 24 24"><path d="M7 12.5l3.200 3L17 9"/></svg></span></td></tr>
+      <tr><td>تصدير PDF بدون علامة مائية</td><td><span class="pv-no" role="img" aria-label="غير مضمّن">—</span></td><td><span class="pv pv-pro" role="img" aria-label="مضمّن"><svg viewBox="0 0 24 24"><path d="M7 12.5l3.200 3L17 9"/></svg></span></td></tr>
+      <tr><td>سمات مخصصة</td><td><span class="pv-no" role="img" aria-label="غير مضمّن">—</span></td><td><span class="pv pv-pro" role="img" aria-label="مضمّن"><svg viewBox="0 0 24 24"><path d="M7 12.5l3.200 3L17 9"/></svg></span></td></tr>
+      <tr><td>ملصقات حصرية للمخططات<small>١٨٠ ملصقًا أصليًا: فصول وبطاقات وشريط واشي ومتتبعات</small></td><td><span class="pv-no" role="img" aria-label="غير مضمّن">—</span></td><td><span class="pv pv-pro" role="img" aria-label="مضمّن"><svg viewBox="0 0 24 24"><path d="M7 12.5l3.200 3L17 9"/></svg></span></td></tr>
+      <tr><td>تخصيص المجلدات<small>خامات وألوان وملصقات للزينة</small></td><td><span class="pv-no" role="img" aria-label="غير مضمّن">—</span></td><td><span class="pv pv-pro" role="img" aria-label="مضمّن"><svg viewBox="0 0 24 24"><path d="M7 12.5l3.200 3L17 9"/></svg></span></td></tr>
     </tbody>
   </table></div>
+  <p class="pnote">* ميزة من Apple Intelligence. تتطلب جهازًا متوافقًا مع تفعيل Apple Intelligence. يتوقف التوفر على البلد واللغة.</p>
   <div class="prices">
     <div class="price"><strong>‏0.99 يورو شهريًا</strong><span class="muted">يمكنك الإلغاء في أي وقت.</span></div>
     <div class="price"><strong>‏6.99 يورو سنويًا</strong><span class="muted">تجربة مجانية لمدة أسبوع.</span></div>

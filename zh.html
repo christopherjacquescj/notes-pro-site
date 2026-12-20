@@ -96,6 +96,10 @@
 @media (prefers-reduced-motion: reduce){.nq-panel *,.na-map *,.nl *,.nc *{animation:none!important}.nc-page p span{clip-path:none}.na-n,.na-map line{opacity:1;stroke-dashoffset:0}}
 @media (min-width:701px){#nouveautes .obs{grid-template-columns:repeat(2,minmax(0,1fr));max-width:820px;margin-inline:auto}}
 [dir=rtl] .nc-page p span{animation:none;clip-path:none}[dir=rtl] .nc-tag{display:none}
+.pv{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;font-size:13px;font-weight:800;vertical-align:middle}
+.pv svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.pv-ok,.pv-3{background:#34c759;color:#0b3d17}.pv-pro{background:#c08457}.pv-no{color:var(--muted);font-weight:700}
+.pnote{margin-top:12px;font-size:.85rem;color:var(--muted);max-width:70ch}
 </style>
 <title>Plume Pro</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Figtree:wght@400;500;600;700&family=Pinyon+Script&display=swap">
@@ -446,19 +450,27 @@ footer .wrap{padding-block:28px 40px;font-size:.9rem;color:var(--muted)}
   <div class="scroll"><table>
     <thead><tr><th scope="col">功能</th><th scope="col">免费</th><th scope="col">特别版</th></tr></thead>
     <tbody>
-      <tr><td>笔记本、页面、笔和纸张</td><td class="yes">是</td><td class="yes">是</td></tr>
-      <tr><td>复习日期和提醒</td><td>3 个文档</td><td class="yes">无限制</td></tr>
-      <tr><td>版本历史记录</td><td>5 天</td><td class="yes">30 天</td></tr>
-      <tr><td>音频、图形、指针、评论</td><td class="yes">是</td><td class="yes">是</td></tr>
-      <tr><td>完整备份与恢复</td><td class="yes">是</td><td class="yes">是</td></tr>
-      <tr><td>时光倒流<small>回放整个文档</small></td><td>3 次试用</td><td class="yes">是</td></tr>
-      <tr><td>晨间提醒</td><td>否</td><td class="yes">是</td></tr>
-      <tr><td>使用 .notespro 文件协作</td><td>否</td><td class="yes">是</td></tr>
-      <tr><td>高级模板</td><td>否</td><td class="yes">是</td></tr>
-      <tr><td>导出无水印 PDF</td><td>否</td><td class="yes">是</td></tr>
-      <tr><td>自定义主题</td><td>否</td><td class="yes">是</td></tr>
+      <tr><td>笔记本、页面、笔和纸张</td><td><span class="pv pv-ok" role="img" aria-label="包含"><svg viewBox="0 0 24 24"><path d="M7 12.5l3.200 3L17 9"/></svg></span></td><td><span class="pv pv-pro" role="img" aria-label="包含"><svg viewBox="0 0 24 24"><path d="M7 12.5l3.200 3L17 9"/></svg></span></td></tr>
+      <tr><td>截止日期与提醒<small>3份活跃文稿</small></td><td><span class="pv pv-3" role="img" aria-label="3 次免费试用">3</span></td><td><span class="pv pv-pro" role="img" aria-label="包含"><svg viewBox="0 0 24 24"><path d="M7 12.5l3.200 3L17 9"/></svg></span></td></tr>
+      <tr><td>版本历史记录 · 5天<small>包含查看和恢复功能</small></td><td><span class="pv pv-ok" role="img" aria-label="包含"><svg viewBox="0 0 24 24"><path d="M7 12.5l3.200 3L17 9"/></svg></span></td><td><span class="pv pv-pro" role="img" aria-label="包含"><svg viewBox="0 0 24 24"><path d="M7 12.5l3.200 3L17 9"/></svg></span></td></tr>
+      <tr><td>音频、形状、指针、批注</td><td><span class="pv pv-ok" role="img" aria-label="包含"><svg viewBox="0 0 24 24"><path d="M7 12.5l3.200 3L17 9"/></svg></span></td><td><span class="pv pv-pro" role="img" aria-label="包含"><svg viewBox="0 0 24 24"><path d="M7 12.5l3.200 3L17 9"/></svg></span></td></tr>
+      <tr><td>完整备份与恢复</td><td><span class="pv pv-ok" role="img" aria-label="包含"><svg viewBox="0 0 24 24"><path d="M7 12.5l3.200 3L17 9"/></svg></span></td><td><span class="pv pv-pro" role="img" aria-label="包含"><svg viewBox="0 0 24 24"><path d="M7 12.5l3.200 3L17 9"/></svg></span></td></tr>
+      <tr><td>扩展历史记录 · 30天<small>对所有人均已记录，包括订阅之前</small></td><td><span class="pv-no" role="img" aria-label="不包含">—</span></td><td><span class="pv pv-pro" role="img" aria-label="包含"><svg viewBox="0 0 24 24"><path d="M7 12.5l3.200 3L17 9"/></svg></span></td></tr>
+      <tr><td>时光倒流<small>完整回放，以副本形式恢复 · 免费试用 3 次</small></td><td><span class="pv pv-3" role="img" aria-label="3 次免费试用">3</span></td><td><span class="pv pv-pro" role="img" aria-label="包含"><svg viewBox="0 0 24 24"><path d="M7 12.5l3.200 3L17 9"/></svg></span></td></tr>
+      <tr><td>测验模式 *<small>根据你的笔记和 PDF 生成测验 · 免费试用3次</small></td><td><span class="pv pv-3" role="img" aria-label="3 次免费试用">3</span></td><td><span class="pv pv-pro" role="img" aria-label="包含"><svg viewBox="0 0 24 24"><path d="M7 12.5l3.200 3L17 9"/></svg></span></td></tr>
+      <tr><td>Plume Atlas *<small>笔记本的想法地图 · 3 次免费试用</small></td><td><span class="pv pv-3" role="img" aria-label="3 次免费试用">3</span></td><td><span class="pv pv-pro" role="img" aria-label="包含"><svg viewBox="0 0 24 24"><path d="M7 12.5l3.200 3L17 9"/></svg></span></td></tr>
+      <tr><td>Ink Capture<small>纸质笔记转为可编辑的墨迹</small></td><td><span class="pv-no" role="img" aria-label="不包含">—</span></td><td><span class="pv pv-pro" role="img" aria-label="包含"><svg viewBox="0 0 24 24"><path d="M7 12.5l3.200 3L17 9"/></svg></span></td></tr>
+      <tr><td>不限数量的截止日期 + 晨间提醒</td><td><span class="pv-no" role="img" aria-label="不包含">—</span></td><td><span class="pv pv-pro" role="img" aria-label="包含"><svg viewBox="0 0 24 24"><path d="M7 12.5l3.200 3L17 9"/></svg></span></td></tr>
+      <tr><td>实时协作<small>两人共用一本笔记本 · 3 本笔记本免费，之后不限数量</small></td><td><span class="pv pv-3" role="img" aria-label="3 次免费试用">3</span></td><td><span class="pv pv-pro" role="img" aria-label="包含"><svg viewBox="0 0 24 24"><path d="M7 12.5l3.200 3L17 9"/></svg></span></td></tr>
+      <tr><td>文件夹共享<small>整个文件夹协作共享 · 接收免费</small></td><td><span class="pv-no" role="img" aria-label="不包含">—</span></td><td><span class="pv pv-pro" role="img" aria-label="包含"><svg viewBox="0 0 24 24"><path d="M7 12.5l3.200 3L17 9"/></svg></span></td></tr>
+      <tr><td>Marketplace 高级模板</td><td><span class="pv-no" role="img" aria-label="不包含">—</span></td><td><span class="pv pv-pro" role="img" aria-label="包含"><svg viewBox="0 0 24 24"><path d="M7 12.5l3.200 3L17 9"/></svg></span></td></tr>
+      <tr><td>导出无水印 PDF</td><td><span class="pv-no" role="img" aria-label="不包含">—</span></td><td><span class="pv pv-pro" role="img" aria-label="包含"><svg viewBox="0 0 24 24"><path d="M7 12.5l3.200 3L17 9"/></svg></span></td></tr>
+      <tr><td>自定义主题</td><td><span class="pv-no" role="img" aria-label="不包含">—</span></td><td><span class="pv pv-pro" role="img" aria-label="包含"><svg viewBox="0 0 24 24"><path d="M7 12.5l3.200 3L17 9"/></svg></span></td></tr>
+      <tr><td>专属计划本贴纸<small>180张原创贴纸：四季、标签、和纸胶带和追踪表</small></td><td><span class="pv-no" role="img" aria-label="不包含">—</span></td><td><span class="pv pv-pro" role="img" aria-label="包含"><svg viewBox="0 0 24 24"><path d="M7 12.5l3.200 3L17 9"/></svg></span></td></tr>
+      <tr><td>文件夹个性化<small>装饰性纹理、颜色和贴纸</small></td><td><span class="pv-no" role="img" aria-label="不包含">—</span></td><td><span class="pv pv-pro" role="img" aria-label="包含"><svg viewBox="0 0 24 24"><path d="M7 12.5l3.200 3L17 9"/></svg></span></td></tr>
     </tbody>
   </table></div>
+  <p class="pnote">* Apple 智能功能。需要已开启 Apple 智能的兼容设备。是否可用取决于国家或地区及语言。</p>
   <div class="prices">
     <div class="price"><strong>每月 0.99 欧元</strong><span class="muted">可随时取消。</span></div>
     <div class="price"><strong>每年 6.99 欧元</strong><span class="muted">免费试用一周。</span></div>
