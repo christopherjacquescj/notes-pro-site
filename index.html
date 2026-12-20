@@ -5,7 +5,7 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Plume Pro, le cahier pour Apple Pencil qui vous aide à réviser : échéances, cases à gratter, son qui suit l’écriture, Time Machine.">
+<meta name="description" content="Plume Pro, le cahier pour Apple Pencil qui vous aide à réviser : échéances, cases à gratter, son qui suit l’écriture, Remonter le temps.">
 <style>html{-webkit-text-size-adjust:100%}body{margin:0}img{max-width:100%}
 .devices{position:relative;margin-top:34px}
 .devices img{display:block;height:auto}
@@ -15,6 +15,15 @@
 .flip .dev-pad{margin-left:0;margin-right:auto}
 .flip .dev-phone{left:auto;right:0}
 .photo{border-top:1px solid var(--line)}
+.dev-mac{display:block;width:100%;max-width:1060px;height:auto;margin:30px auto 0}
+.newf{display:grid;gap:56px;margin-top:40px}
+.newf article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:36px;align-items:center}
+.newf article:nth-child(even) .nf-t{order:2}
+.newf article:nth-child(even){grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+.newf h3{font-size:1.45rem;margin:0 0 10px}
+.newf p{margin:0 0 10px;max-width:46ch}
+.newf img{display:block;width:100%;height:auto}
+@media (max-width:760px){.newf article,.newf article:nth-child(even){grid-template-columns:1fr;gap:16px}.newf article:nth-child(even) .nf-t{order:0}}
 </style>
 <title>Plume Pro</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Figtree:wght@400;500;600;700&family=Pinyon+Script&display=swap">
@@ -299,10 +308,22 @@ footer .wrap{padding-block:28px 40px;font-size:.9rem;color:var(--muted)}
 </div></section>
 
 <section id="captures"><div class="wrap">
-  <h2>Disponible sur iPhone et iPad</h2><p class="muted avail">Le même carnet sur vos deux appareils.</p>
+  <h2>Disponible sur iPhone, iPad et Mac</h2><p class="muted avail">Le même carnet sur tous vos appareils.</p>
+  <img class="dev-mac" src="captures/fr/mac-library.webp" width="1400" height="987" loading="lazy" decoding="async" alt="Plume Pro sur Mac : la bibliothèque de carnets">
   <div class="devices">
     <img class="dev-pad" src="captures/fr/ipad-pro.webp" width="1500" height="1150" loading="lazy" decoding="async" alt="Plume Pro sur iPad Pro : la bibliothèque de carnets">
     <img class="dev-phone" src="captures/fr/iphone-pro.webp" width="540" height="1104" loading="lazy" decoding="async" alt="Plume Pro sur iPhone 18 Pro : une fiche de révision avec une réponse cachée">
+  </div>
+</div></section>
+<section id="nouveautes"><div class="wrap">
+  <h2>Nouveautés</h2><p class="muted avail">Réviser, relier vos idées et travailler à plusieurs.</p>
+  <div class="newf">
+    <article><div class="nf-t"><h3>Mode Quiz</h3><p>Plume Pro lit un carnet ou un PDF et écrit jusqu’à 30 questions à choix multiples, avec les réponses et les explications.</p><p class="muted">Choisissez un chapitre ou un thème pour cibler vos révisions.</p></div>
+      <img src="captures/fr/mac-quiz.webp" width="1400" height="987" loading="lazy" decoding="async" alt="Le mode Quiz sur Mac : des questions à choix multiples sur la photosynthèse"></article>
+    <article><div class="nf-t"><h3>Plume Atlas</h3><p>Une carte de vos idées, créée avec Apple Intelligence à partir de vos pages et de vos enregistrements audio.</p><p class="muted">Touchez une idée pour retrouver la page d’où elle vient.</p></div>
+      <img src="captures/fr/mac-atlas.webp" width="1400" height="987" loading="lazy" decoding="async" alt="Plume Atlas sur Mac : une carte des idées autour de la photosynthèse"></article>
+    <article><div class="nf-t"><h3>Calques et collaboration</h3><p>Superposez plusieurs calques sur une page, affichez-les ou masquez-les, et annotez sans toucher à l’original.</p><p>Partagez un carnet : les modifications de chacun apparaissent chez tout le monde.</p></div>
+      <img src="captures/fr/mac-layers.webp" width="1400" height="987" loading="lazy" decoding="async" alt="Les calques sur Mac : le document original et les annotations d’une autre personne"></article>
   </div>
 </div></section>
 <section class="band welcome" id="bienvenue"><div class="wrap">
@@ -369,7 +390,7 @@ footer .wrap{padding-block:28px 40px;font-size:.9rem;color:var(--muted)}
       <tr><td>Historique des versions</td><td>5 jours</td><td class="yes">30 jours</td></tr>
       <tr><td>Audio, formes, pointeur, commentaires</td><td class="yes">Oui</td><td class="yes">Oui</td></tr>
       <tr><td>Sauvegarde complète et restauration</td><td class="yes">Oui</td><td class="yes">Oui</td></tr>
-      <tr><td>Time Machine<small>Rejouer tout le document</small></td><td>3 essais</td><td class="yes">Oui</td></tr>
+      <tr><td>Remonter le temps<small>Rejouer tout le document</small></td><td>3 essais</td><td class="yes">Oui</td></tr>
       <tr><td>Rappel du matin</td><td>Non</td><td class="yes">Oui</td></tr>
       <tr><td>Travail à plusieurs par fichiers .notespro</td><td>Non</td><td class="yes">Oui</td></tr>
       <tr><td>Modèles premium</td><td>Non</td><td class="yes">Oui</td></tr>
